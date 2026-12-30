@@ -51,6 +51,9 @@ details{border:2px solid #4a4180;border-radius:8px;padding:0 12px}
 #pista{display:none;position:relative;width:120px;height:220px;overflow:hidden}
 #pista i{position:absolute;left:0;right:0;top:170px;height:4px;background:#fff}
 #pista b{position:absolute;left:40px;top:0;width:40px;height:40px;border-radius:50%;background:#48e0ff}
+#q{padding:10px;background:#251f45;color:inherit;border:1px solid #4a4180;border-radius:6px}
+#lista{max-height:240px;overflow:auto;margin-top:12px}
+.tema{font:500 .95rem 'Chakra Petch',sans-serif;text-align:left;background:#251f45;color:#fff;box-shadow:none;padding:10px}
 </style>
 </head>
 <body>
@@ -59,6 +62,10 @@ details{border:2px solid #4a4180;border-radius:8px;padding:0 12px}
 <h1>Ritmo 4K</h1>
 <p>Elige una canción y se crea su mapa. Teclas D F J K, o toca los carriles.</p>
 <label>Canción<input type="file" id="archivo" accept="audio/*"></label>
+<label>Buscar en internet (Audius)<input type="search" id="q" placeholder="Canción o artista"></label>
+<button id="buscar">Buscar</button><br><br>
+<button id="tendencias">Ver tendencias</button>
+<div id="lista"></div>
 <label>Dificultad<select id="dif"><option value="0">Fácil</option><option value="1" selected>Normal</option><option value="2">Difícil</option></select></label>
 <label>Velocidad de las notas<input type="range" id="vel" min="0.8" max="2.4" step="0.1" value="1.4"></label>
 <label>Desfase de audio: <span id="ofv">0</span> ms<input type="range" id="off" min="-300" max="300" step="5" value="0"></label>
@@ -105,17 +112,38 @@ try{$('off').value=localStorage.getItem('off')||0}catch(e){}
 $('ofv').textContent=$('off').value;
 $('off').oninput=()=>{$('ofv').textContent=$('off').value;try{localStorage.setItem('off',$('off').value)}catch(e){}};
 
-$('archivo').onchange=async e=>{
- const f=e.target.files[0];if(!f)return;
- $('jugar').disabled=true;$('info').textContent='Analizando la canción…';
+async function cargar(leer){
+ $('jugar').disabled=true;$('info').textContent='Cargando y analizando la canción…';
+ const turno=++pedido;
  try{
   ac=ac||new (window.AudioContext||window.webkitAudioContext)();
-  buf=await ac.decodeAudioData(await f.arrayBuffer());
+  const audio=await ac.decodeAudioData(await leer());
+  if(turno!==pedido)return;buf=audio;
   await new Promise(r=>setTimeout(r,30));
   analizar();
   $('info').textContent='Mapa listo. Tempo detectado: '+bpm+' BPM.';$('jugar').disabled=false;
- }catch(err){$('info').textContent='No se pudo leer el audio. Prueba con un MP3 o WAV.'}
-};
+ }catch(err){if(turno===pedido)$('info').textContent='No se pudo cargar esa canción. Prueba con otra.'}
+}
+let pedido=0;
+$('archivo').onchange=e=>{const f=e.target.files[0];if(f)cargar(()=>f.arrayBuffer())};
+const API='https://api.audius.co/v1/tracks/';
+async function buscar(ruta){
+ const lista=$('lista');lista.textContent='Buscando…';
+ try{
+  const r=await fetch(API+ruta+(ruta.includes('?')?'&':'?')+'app_name=ritmo4k');if(!r.ok)throw 0;
+  const datos=(await r.json()).data.filter(x=>x.duration<420).slice(0,15);
+  lista.textContent=datos.length?'':'Sin resultados.';
+  for(const x of datos){
+   const op=document.createElement('button');op.className='tema';
+   op.textContent=`${x.title} · ${x.user.name} (${x.duration/60|0}:${String(x.duration%60).padStart(2,'0')})`;
+   op.onclick=()=>cargar(async()=>{const a=await fetch(API+x.id+'/stream?app_name=ritmo4k');if(!a.ok)throw 0;return a.arrayBuffer()});
+   lista.append(op);
+  }
+ }catch(e){lista.textContent='No se pudo conectar con el catálogo.'}
+}
+$('buscar').onclick=()=>{const q=$('q').value.trim();if(q)buscar('search?query='+encodeURIComponent(q))};
+$('q').onkeydown=e=>{if(e.key==='Enter')$('buscar').click()};
+$('tendencias').onclick=()=>buscar('trending');
 
 function fft(re,im){
  const n=re.length;
