@@ -5,76 +5,45 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Juego de ritmo 4K</title>
 <meta name="claude:search" content="Juego de ritmo de cuatro carriles estilo mania. Se carga una canción propia, se genera el mapa de notas automáticamente y se juega con teclado o tocando la pantalla.">
-<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Chakra+Petch:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 :root{box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0);color-scheme:dark}
-*{box-sizing:inherit}
-html,body{height:100%;margin:0}
-body{background:#17132b;color:#f3f0ff;font:16px/1.45 system-ui,sans-serif}
-#menu{max-width:420px;margin:auto;padding:24px 20px;height:100%;overflow:auto}
-h1{font-size:2.4rem;line-height:1;margin:8px 0 16px;font-stretch:condensed}
-label{display:block;margin:16px 0}
-input,select,button{font:inherit;width:100%;margin-top:6px}
-input[type=file],select{padding:10px;background:#251f45;color:inherit;border:1px solid #4a4180;border-radius:6px}
-button{padding:14px;border:0;border-radius:6px;background:#ffd23f;color:#17132b;font-weight:700}
-button:disabled{opacity:.4}
-button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #48e0ff}
-canvas{-webkit-touch-callout:none;-webkit-user-select:none;display:none;width:100%;height:100%;touch-action:none;user-select:none}
-#salir{display:none;position:fixed;top:env(safe-area-inset-top,0);right:0;width:auto;margin:0;padding:8px 14px;background:#251f45;color:#fff}
-summary{cursor:pointer;margin:16px 0}
-.ch input{width:auto}
-.col{display:flex;gap:8px;margin-bottom:16px}
-.col input{height:40px}
-#pausa{position:fixed;inset:0;background:#000b;flex-direction:column;align-items:center;justify-content:center;text-align:center}
-#pausa:not([hidden]){display:flex}
-#pausa button{width:220px}
-body{font-family:'Chakra Petch',system-ui,sans-serif;background:radial-gradient(circle at 50% -10%,#5b2a86,transparent 60%),#17132b}
-h1,h2,button,summary{font-family:'Bungee',Impact,sans-serif;font-weight:400}
-h1{font-size:clamp(2.6rem,13vw,3.6rem);text-align:center;transform:rotate(-3deg);margin:12px 0;text-shadow:3px 3px 0 #ff4f8b,6px 6px 0 #48e0ff55}
-.flechas{display:flex;justify-content:center;gap:10px}
-.flechas b{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font:700 26px/1 system-ui;color:#17132b;background:var(--c);box-shadow:0 0 18px var(--c);animation:salto 1s infinite}
-.flechas b:nth-child(2){animation-delay:.25s}.flechas b:nth-child(3){animation-delay:.5s}.flechas b:nth-child(4){animation-delay:.75s}
-@keyframes salto{15%{transform:translateY(-9px) scale(1.1)}35%{transform:none}}
-@media (prefers-reduced-motion:reduce){.flechas b{animation:none}}
-#menu>p{text-align:center}
-input[type=file]{border:2px dashed #48e0ff;padding:18px}
-input[type=file]::file-selector-button{font-family:'Bungee',sans-serif;background:#48e0ff;border:0;border-radius:4px;padding:6px 10px;margin-right:8px}
-input[type=range]{accent-color:#ff4f8b}
-button{box-shadow:0 5px 0 #b8791c}button:active{transform:translateY(4px);box-shadow:0 1px 0 #b8791c}
-details{border:2px solid #4a4180;border-radius:8px;padding:0 12px}
-#info{color:#8dff6a}
-#salir{font-size:.8rem}
-#cal{position:fixed;inset:0;background:#17132b;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px}
-#cal:not([hidden]){display:flex}
-#cal button{width:240px;margin-top:14px}
-#golpear{height:140px;touch-action:none;user-select:none}
+*{box-sizing:inherit}html,body{height:100%;margin:0}
+body{background:#0e1016;color:#e8eaf0;font:15px/1.5 Sora,system-ui,sans-serif}
+#menu{max-width:440px;margin:auto;padding:28px 18px;height:100%;overflow:auto}
+header{margin-bottom:20px}h1{margin:0;font-size:1.9rem;letter-spacing:-.02em}h1 span{color:#7c8cff;margin-left:.3em}
+header p{margin:2px 0 0;color:#9298a8}
+section,details{background:#171a23;border:1px solid #272b38;border-radius:12px;padding:16px;margin-bottom:12px}
+details{padding:0 16px}summary{cursor:pointer;padding:14px 0;font-weight:600}.cuerpo{padding-bottom:12px}
+label{display:block;margin-bottom:14px;color:#b9bdca}
+input,select,button{font:inherit;width:100%;margin-top:6px;color:#e8eaf0}
+select,input[type=file]{background:#0e1016;border:1px solid #30354a;border-radius:8px;padding:10px}
+input[type=file]::file-selector-button{font:inherit;background:#272b38;color:#fff;border:0;border-radius:6px;padding:6px 12px;margin-right:10px}
+input[type=range]{accent-color:#7c8cff}
+button{padding:12px;border:0;border-radius:8px;background:#6272f5;color:#fff;font-weight:600;cursor:pointer}
+button:disabled{opacity:.35}.sec{background:#272b38;margin-bottom:4px}
+:focus-visible{outline:2px solid #9aa6ff;outline-offset:2px}
+.ch input,.col+input{width:auto}.col{display:flex;gap:8px}.col input{height:40px}
+#info{margin:10px 0 0;color:#9298a8;min-height:1.5em}
+canvas{display:none;width:100%;height:100%;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#salir{display:none;position:fixed;top:env(safe-area-inset-top,0);right:8px;width:auto;padding:8px 14px;background:#272b38cc}
+#pausa,#cal{position:fixed;inset:0;background:#0e1016ee;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px}
+#pausa:not([hidden]),#cal:not([hidden]){display:flex}#pausa button,#cal button{width:240px;margin-top:12px}
+#golpear{height:130px;touch-action:none;user-select:none}
 #pista{display:none;position:relative;width:120px;height:220px;overflow:hidden}
 #pista i{position:absolute;left:0;right:0;top:170px;height:4px;background:#fff}
-#pista b{position:absolute;left:40px;top:0;width:40px;height:40px;border-radius:50%;background:#48e0ff}
-#q{padding:10px;background:#251f45;color:inherit;border:1px solid #4a4180;border-radius:6px}
-#lista{max-height:240px;overflow:auto;margin-top:12px}
-.tema{font:500 .95rem 'Chakra Petch',sans-serif;text-align:left;background:#251f45;color:#fff;box-shadow:none;padding:10px}
+#pista b{position:absolute;left:40px;top:0;width:40px;height:40px;border-radius:50%;background:#7c8cff}
 </style>
 </head>
 <body>
 <div id="menu">
-<div class="flechas" aria-hidden="true"><b style="--c:#ff4f8b">←</b><b style="--c:#48e0ff">↓</b><b style="--c:#8dff6a">↑</b><b style="--c:#ffd23f">→</b></div>
-<h1>Ritmo 4K</h1>
-<p>Elige una canción y se crea su mapa. Teclas D F J K, o toca los carriles.</p>
-<label>Canción<input type="file" id="archivo" accept="audio/*"></label>
-<label>Buscar en internet (Audius)<input type="search" id="q" placeholder="Canción o artista"></label>
-<button id="buscar">Buscar</button><br><br>
-<button id="tendencias">Ver tendencias</button>
-<div id="lista"></div>
-<label>Dificultad<select id="dif"><option value="0">Fácil</option><option value="1" selected>Normal</option><option value="2">Difícil</option></select></label>
-<label>Velocidad de las notas<input type="range" id="vel" min="0.8" max="2.4" step="0.1" value="1.4"></label>
-<label>Desfase de audio: <span id="ofv">0</span> ms<input type="range" id="off" min="-300" max="300" step="5" value="0"></label>
-<label>Notas a la vez, como máximo<select id="sim"><option value="2">2</option><option value="1">1 (sin dobles)</option><option value="3">3</option></select></label>
-<label>Sonido al tocar<select id="son"><option value="clap">Clap</option><option value="clic">Clic</option><option value="no">Ninguno</option></select></label>
-<label>Volumen del golpe<input type="range" id="vol" min="0" max="1" step="0.05" value="0.5"></label>
-<label>Notas largas<select id="largas"><option value="0.06">Pocas</option><option value="0.14" selected>Normal</option><option value="0.28">Muchas</option></select></label>
-<details><summary>Personalizar HUD y notas</summary>
-<label>Forma de las notas<select id="forma"><option value="flecha">Flechas</option><option value="circulo">Círculos</option></select></label>
+<header><h1>Ritmo<span>4K</span></h1><p>Teclas D F J K o toca los carriles</p></header>
+<section><label class="archivo">Canción<input type="file" id="archivo" accept="audio/*"></label>
+<label>Dificultad<select id="dif"><option value="0">Fácil</option><option value="1" selected>Normal</option><option value="2">Difícil</option></select></label><button id="jugar" disabled>Jugar</button><p id="info" role="status"></p></section>
+<details><summary>Partida</summary><div class="cuerpo"><label>Velocidad de las notas<input type="range" id="vel" min="0.8" max="2.4" step="0.1" value="1.4"></label><label>Notas a la vez<select id="sim"><option value="2" selected>2</option><option value="1">1</option><option value="3">3</option></select></label><label>Notas largas<select id="largas"><option value="0.06">Pocas</option><option value="0.14" selected>Normal</option><option value="0.28">Muchas</option></select></label><label>Sonido al tocar<select id="son"><option value="clap" selected>Clap</option><option value="clic">Clic</option><option value="bombo">Bombo</option><option value="caja">Caja</option><option value="hihat">Hi-hat</option><option value="campana">Campana</option><option value="madera">Madera</option><option value="bit">8 bits</option><option value="no">Ninguno</option></select></label><label>Volumen del golpe<input type="range" id="vol" min="0" max="1" step="0.05" value="0.5"></label></div></details>
+<details><summary>Sincronización</summary><div class="cuerpo"><label>Desfase de audio: <span id="ofv">0</span> ms<input type="range" id="off" min="-300" max="300" step="5" value="0"></label><label>Desfase visual: <span id="visv">0</span> ms<input type="range" id="vis" min="-300" max="300" step="5" value="0"></label><label class="ch"><input type="checkbox" id="auto" checked> Calibrar al terminar cada canción</label><button class="sec" id="calibrar">Calibrar audio</button><button class="sec" id="calvis">Calibrar visual</button></div></details>
+<details><summary>Apariencia</summary><div class="cuerpo">
+<label>Forma de las notas<select id="forma"><option value="flecha">Flechas</option><option value="circulo">Círculos</option><option value="punta">Puntas afiladas</option><option value="chevron">Chevrones</option><option value="daga">Dagas</option><option value="triangulo">Triángulos</option><option value="rombo">Rombos</option><option value="estrella">Estrellas</option><option value="hexagono">Hexágonos</option><option value="cuadro">Cuadrados</option><option value="barra">Barras</option></select></label>
 <label>Dirección<select id="dir"><option value="abajo">Caen hacia abajo</option><option value="arriba">Suben</option></select></label>
 <label>Puntos<select id="lado"><option value="left">Izquierda</option><option value="center">Centro</option></select></label>
 <label>Tamaño del texto<input type="range" id="tam" min="0.7" max="1.6" step="0.1" value="1"></label>
@@ -92,13 +61,7 @@ details{border:2px solid #4a4180;border-radius:8px;padding:0 12px}
 <p>Colores de los carriles</p>
 <label class="ch"><input type="checkbox" id="apaga" checked> La música se apaga al fallar</label>
 <div class="col"><input type="color" id="c0" value="#ff4f8b" aria-label="Color del carril 1"><input type="color" id="c1" value="#48e0ff" aria-label="Color del carril 2"><input type="color" id="c2" value="#8dff6a" aria-label="Color del carril 3"><input type="color" id="c3" value="#ffd23f" aria-label="Color del carril 4"></div>
-</details>
-<label>Desfase visual: <span id="visv">0</span> ms<input type="range" id="vis" min="-300" max="300" step="5" value="0"></label>
-<label class="ch"><input type="checkbox" id="auto" checked> Calibrar solo al terminar cada canción</label>
-<button id="calibrar">Calibrar audio</button><br><br>
-<button id="calvis">Calibrar visual</button><br><br>
-<button id="jugar" disabled>Jugar</button>
-<p id="info" role="status"></p>
+</div></details>
 </div>
 <canvas id="c"></canvas>
 <button id="salir">Pausa</button>
@@ -126,25 +89,6 @@ async function cargar(leer){
 }
 let pedido=0;
 $('archivo').onchange=e=>{const f=e.target.files[0];if(f)cargar(()=>f.arrayBuffer())};
-const API='https://api.audius.co/v1/tracks/';
-async function buscar(ruta){
- const lista=$('lista');lista.textContent='Buscando…';
- try{
-  const r=await fetch(API+ruta+(ruta.includes('?')?'&':'?')+'app_name=ritmo4k');if(!r.ok)throw 0;
-  const datos=(await r.json()).data.filter(x=>x.duration<420).slice(0,15);
-  lista.textContent=datos.length?'':'Sin resultados.';
-  for(const x of datos){
-   const op=document.createElement('button');op.className='tema';
-   op.textContent=`${x.title} · ${x.user.name} (${x.duration/60|0}:${String(x.duration%60).padStart(2,'0')})`;
-   op.onclick=()=>cargar(async()=>{const a=await fetch(API+x.id+'/stream?app_name=ritmo4k');if(!a.ok)throw 0;return a.arrayBuffer()});
-   lista.append(op);
-  }
- }catch(e){lista.textContent='No se pudo conectar con el catálogo.'}
-}
-$('buscar').onclick=()=>{const q=$('q').value.trim();if(q)buscar('search?query='+encodeURIComponent(q))};
-$('q').onkeydown=e=>{if(e.key==='Enter')$('buscar').click()};
-$('tendencias').onclick=()=>buscar('trending');
-
 function fft(re,im){
  const n=re.length;
  for(let i=1,j=0;i<n;i++){let b=n>>1;for(;j&b;b>>=1)j^=b;j^=b;if(i<j){[re[i],re[j]]=[re[j],re[i]];[im[i],im[j]]=[im[j],im[i]]}}
@@ -239,13 +183,22 @@ for(const id of PREFS){const el=$(id),k=el.type==='checkbox'?'checked':'value';
  el.addEventListener('change',()=>{try{localStorage.setItem(id,el[k])}catch(e){}})}
 function golpe(){
  const tipo=$('son').value;if(tipo==='no')return;
- const dur=tipo==='clap'?.12:.03,b=ac.createBuffer(1,ac.sampleRate*dur|0,ac.sampleRate),d=b.getChannelData(0);
- for(let i=0;i<d.length;i++){const s=i/ac.sampleRate;
-  d[i]=tipo==='clap'?(Math.random()*2-1)*Math.exp(-(s<.03?s%.01:s-.03)*(s<.03?400:45)):Math.sin(s*2*Math.PI*1800)*Math.exp(-s*160)}
- const n=ac.createBufferSource(),f=ac.createBiquadFilter(),v=ac.createGain();
- n.buffer=b;f.type='bandpass';f.frequency.value=tipo==='clap'?1500:1800;f.Q.value=.8;v.gain.value=+$('vol').value;
- n.connect(f).connect(v).connect(ac.destination);n.start();
+ const dur={clap:.12,clic:.03,bombo:.18,caja:.14,hihat:.06,campana:.3,madera:.07,bit:.09}[tipo],sr=ac.sampleRate,b=ac.createBuffer(1,sr*dur|0,sr),d=b.getChannelData(0),TAU=2*Math.PI;
+ let ant=0;
+ for(let i=0;i<d.length;i++){const t=i/sr,r=Math.random()*2-1,sen=f=>Math.sin(TAU*f*t);
+  d[i]=tipo==='clap'?r*Math.exp(-(t<.03?t%.01:t-.03)*(t<.03?400:45)):
+   tipo==='clic'?sen(1800)*Math.exp(-t*160):
+   tipo==='bombo'?Math.sin(TAU*(50*t+4*(1-Math.exp(-t*30))))*Math.exp(-t*18):
+   tipo==='caja'?(r*.7+sen(190)*.5)*Math.exp(-t*28):
+   tipo==='hihat'?(r-ant)*.6*Math.exp(-t*80):
+   tipo==='campana'?(sen(1320)+.5*sen(2640)+.3*sen(3960))*.5*Math.exp(-t*14):
+   tipo==='madera'?sen(820)*Math.exp(-t*70):
+   Math.sign(sen(t<.04?988:1319))*.3;
+  ant=r}
+ const n=ac.createBufferSource(),v=ac.createGain();n.buffer=b;v.gain.value=+$('vol').value;
+ n.connect(v).connect(ac.destination);n.start();
 }
+$('son').addEventListener('change',async()=>{ac=ac||new (window.AudioContext||window.webkitAudioContext)();await ac.resume();golpe()});
 const ahora=()=>ac.currentTime-t0-(ac.outputLatency||0)-$('off').value/1000;
 $('jugar').onclick=async()=>{
  mapa();if(!notas.length){$('info').textContent='No se detectaron golpes. Prueba con otra canción.';return}
@@ -341,9 +294,16 @@ addEventListener('touchend',e=>{if(!e.touches.length)for(const s of down)for(con
 
 function figura(l,x,y,r,color,lleno){
  g.save();g.translate(x,y);g.beginPath();
- if($('forma').value==='circulo')g.arc(0,0,r,0,7);
+ const f=$('forma').value,poli=p=>{p.forEach(([a,b],i)=>g[i?'lineTo':'moveTo'](a*r,b*r));g.closePath()},
+  regular=(n,dentro=1,giro=-Math.PI/2)=>poli(Array.from({length:n},(_,i)=>{const an=giro+i*2*Math.PI/n,m=i%2?dentro:1;return [Math.cos(an)*m,Math.sin(an)*m]}));
+ if(f==='circulo')g.arc(0,0,r,0,7);
+ else if(f==='rombo')regular(4);
+ else if(f==='cuadro')poli([[-.8,-.8],[.8,-.8],[.8,.8],[-.8,.8]]);
+ else if(f==='hexagono')regular(6);
+ else if(f==='estrella')regular(10,.48);
+ else if(f==='barra')poli([[-1.15,-.35],[1.15,-.35],[1.15,.35],[-1.15,.35]]);
  else{g.rotate([-Math.PI/2,Math.PI,0,Math.PI/2][l]);
-  [[0,-1],[1,0],[.45,0],[.45,1],[-.45,1],[-.45,0],[-1,0]].forEach(([a,b],i)=>g[i?'lineTo':'moveTo'](a*r,b*r));g.closePath()}
+  poli({punta:[[0,-1.15],[1,.8],[0,.3],[-1,.8]],chevron:[[0,-.9],[1.05,.15],[.65,.6],[0,-.05],[-.65,.6],[-1.05,.15]],triangulo:[[0,-1],[1,.75],[-1,.75]],daga:[[0,-1.25],[.6,0],[.22,0],[.22,.95],[-.22,.95],[-.22,0],[-.6,0]]}[f]||[[0,-1],[1,0],[.45,0],[.45,1],[-.45,1],[-.45,0],[-1,0]])}
  g.lineJoin='round';g.lineWidth=r*.16;
  g.shadowColor=$('gmismo').checked?color:$('gcolor').value;g.shadowBlur=+$('glow').value*devicePixelRatio;
  if(lleno){g.fillStyle=color;g.fill();g.strokeStyle='#fff'}else g.strokeStyle=color;
@@ -400,13 +360,13 @@ function loop(){
   g.globalAlpha=1}
  const total=juz.Perfecto+juz.Bien+juz.Fallo,prec=total?Math.max(0,Math.round(hits/total*100)):100;
  const centro=$('lado').value==='center',hx=centro?W/2:12*dp,top=sube?H-70*dp:30*dp;
- g.fillStyle='#fff';g.textAlign=$('lado').value;g.font=`${20*k}px Bungee,Impact,sans-serif`;
+ g.fillStyle='#fff';g.textAlign=$('lado').value;g.font=`${20*k}px Sora,system-ui,sans-serif`;
  if($('vpts').checked)g.fillText(pts,hx,top);
  if($('vprec').checked)g.fillText(prec+'%',hx,top+24*k);
- g.textAlign='center';g.font=`${40*k}px Bungee,Impact,sans-serif`;
+ g.textAlign='center';g.font=`${40*k}px Sora,system-ui,sans-serif`;
  if($('vcombo').checked&&combo>1)g.fillText(combo,W/2,H*.4);
  if(t<0)g.fillText(Math.ceil(-t),W/2,H*.55);
- g.font=`${22*k}px Bungee,Impact,sans-serif`;
+ g.font=`${22*k}px Sora,system-ui,sans-serif`;
  if($('vjuz').checked&&performance.now()-msgT<400){g.fillStyle={Perfecto:'#ffd23f',Bien:'#48e0ff',Fallo:'#ff4f8b'}[msg];g.fillText(msg,W/2,H*.47);g.fillStyle='#fff'}
  if($('vbarra').checked){g.fillStyle='#ffd23f';g.fillRect(0,sube?H-5*dp:0,W*Math.max(0,Math.min(1,t/buf.duration)),5*dp)}
  if(t>buf.duration+.5){
@@ -415,7 +375,7 @@ function loop(){
   if($('auto').checked&&errores.length>=20&&Math.abs(med)>10){const nuevo=Math.max(-300,Math.min(300,Math.round((+$('off').value+med*.7)/5)*5));$('off').value=nuevo;$('off').oninput();aviso=`Desfase de audio ajustado solo a ${nuevo} ms. `}
   salir();$('info').textContent=aviso+`Puntos: ${pts}. Precisión: ${prec}%. Combo máximo: ${max}. Perfectos ${juz.Perfecto}, bien ${juz.Bien}, fallos ${juz.Fallo}.`;return;
  }
- if(puedeSaltar()){g.textAlign='center';g.font=`${17*k}px Bungee,Impact,sans-serif`;g.fillStyle='#000a';g.fillRect(W/2-130*k,H*.62-26*k,260*k,40*k);g.fillStyle='#fff';g.fillText('Saltar: espacio o toca el centro',W/2,H*.62)}
+ if(puedeSaltar()){g.textAlign='center';g.font=`${17*k}px Sora,system-ui,sans-serif`;g.fillStyle='#000a';g.fillRect(W/2-130*k,H*.62-26*k,260*k,40*k);g.fillStyle='#fff';g.fillText('Saltar: espacio o toca el centro',W/2,H*.62)}
  raf=requestAnimationFrame(loop);
 }
 </script>
